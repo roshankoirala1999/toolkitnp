@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const http = require('http');
 const { openSite } = require('./helpers.js');
 
-const DOWN = 40, UP = 24, DELAY = 20; // Mbps, Mbps, ms
+const DOWN = 40, UP = 24, DELAY = 20, WORK = 30; // Mbps, Mbps, ms, ms the server says it spent itself
 
 let site, servers = [], busy = false;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -14,7 +14,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function speedServer(share) {
   const server = http.createServer((req, res) => answer(req, res).catch(() => {})); // the page hangs up when it has enough
   async function answer(req, res) {
-    const headers = { 'access-control-allow-origin': '*', 'timing-allow-origin': '*' };
+    const headers = { 'access-control-allow-origin': '*', 'timing-allow-origin': '*', 'server-timing': `cfSpeedEdge;dur=10, cfSpeedWorker;dur=${WORK - 10}, cfL4;desc="x"` };
     if (req.method === 'OPTIONS') return res.writeHead(204, { ...headers, 'access-control-allow-headers': '*' }).end();
     if (busy) return res.writeHead(429, headers).end();
     const pace = async (mbps, started, bytes) => { const ahead = bytes * 8 / mbps / 1000 - (Date.now() - started); if (ahead > 0) await sleep(ahead); };
@@ -25,7 +25,7 @@ function speedServer(share) {
       return res.writeHead(200, headers).end();
     }
     const total = Number(new URL(req.url, 'http://x').searchParams.get('bytes'));
-    if (!total) await sleep(DELAY);
+    if (!total) await sleep(DELAY + WORK);
     res.writeHead(200, headers);
     const part = Buffer.alloc(16384);
     while (bytes < total && !res.destroyed) { res.write(part); bytes += part.length; await pace(DOWN * share, started, bytes); }

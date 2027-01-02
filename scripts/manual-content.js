@@ -196,7 +196,7 @@ module.exports = {
       ],
       faqs: [
         { q: 'What does the test send?', a: 'Only random test data, exchanged with Cloudflare. Cloudflare sees your IP address, as any website does. None of your files are sent and no result is saved.' },
-        { q: 'How much data does it use?', a: 'It depends on your speed: about 120 MB for both directions on a 100 Mbps line, and up to 600 MB on very fast lines. When your browser reports mobile data or data saver, it stops at about 75 MB. Data used is shown after each test.' },
+        { q: 'How much data does it use?', a: 'It depends on your speed: about 120 MB for both directions on a 100 Mbps line, and up to about 650 MB on very fast lines. When your browser reports mobile data or data saver, it stops at about 75 MB. Data used is shown after each test.' },
         { q: 'Why does another speed test show a different number?', a: 'Each test uses a different server and route. Wi-Fi signal, other devices, and the time of day also change the result.' },
         { q: 'Does it work offline?', a: 'No. This is a tool that needs the internet.' }
       ]

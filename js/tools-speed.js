@@ -84,7 +84,10 @@
     // The browser's own timing leaves out script delays and connection setup
     const entry = performance.getEntriesByName(url).pop();
     if (entry?.requestStart && entry.responseStart > entry.requestStart) {
-      const server = entry.serverTiming?.find(x => x.name === 'cfReqDur')?.duration || 0;
+      // Time the server spent on the request: one total, or one part per step
+      const parts = [...(entry.serverTiming || [])];
+      const server = parts.find(x => x.name === 'cfReqDur')?.duration
+        || parts.reduce((sum, x) => sum + (/^cfSpeed/.test(x.name) ? x.duration : 0), 0);
       const net = entry.responseStart - entry.requestStart;
       ms = net > server ? net - server : net;
     }
