@@ -199,6 +199,22 @@ module.exports = {
           '<strong>Keep both pages open</strong> until the transfer ends.'
         ]
       }
+    },
+    'speed-test': {
+      name: 'Internet Speed Test',
+      working: 'Measures ping and jitter, then download and upload speed over four connections at once, and how much the ping rises while the line is busy. Each direction stops as soon as the speed is steady, or after 10 seconds. This tool needs the internet: it exchanges random test data with the nearest Cloudflare server.',
+      uses: 'Check whether your provider delivers the speed you pay for, compare Wi-Fi spots at home, or find out why video calls stutter.',
+      steps: [
+        '<strong>Press Start:</strong> Ping, download, and upload run one after another. Press Stop to end early.',
+        '<strong>Read the result:</strong> Download and upload are in megabits per second (Mbps). Lower ping and jitter are better.',
+        '<strong>Compare fairly:</strong> Pause other downloads, stand near the router, and run the test again.'
+      ],
+      faqs: [
+        { q: 'What does the test send?', a: 'Only random test data, exchanged with Cloudflare. Cloudflare sees your IP address, as any website does. None of your files are sent and no result is saved.' },
+        { q: 'How much data does it use?', a: 'It depends on your speed: about 120 MB for both directions on a 100 Mbps line, and up to about 650 MB on very fast lines. When your browser reports mobile data or data saver, it stops at about 75 MB. Data used is shown after each test.' },
+        { q: 'Why does another speed test show a different number?', a: 'Each test uses a different server and route. Wi-Fi signal, other devices, and the time of day also change the result.' },
+        { q: 'Does it work offline?', a: 'No. This is a tool that needs the internet.' }
+      ]
     }
   },
   quickStart: [
@@ -206,7 +222,7 @@ module.exports = {
     ['2. Global Search (Ctrl+K or /)', 'Jump directly to any of the {count} tools by name, format, or keyword from anywhere in the app.'],
     ['3. Settings Menu (Top-Right)', 'Switch Day/Night theme, download this User Manual PDF, toggle smooth animations, read the Privacy Policy, send a Suggestion via WhatsApp, or view Developer info.'],
     ['4. Tool Chaining & Start New', 'After processing a file, click "Continue in..." pills (Compress, Edit, Sign, Watermark, Crop) to chain workflows without re-uploading. Start New at the top of each tool clears the current work.'],
-    ['5. Independent & 100% Local', 'Tools run inside your browser with zero data collection; only File Transfer sends files, to the device you choose. Toolkit Pro is an independent utility (not an official government service); verify important filings with the relevant authority or a qualified professional.']
+    ['5. Independent & 100% Local', 'Tools run inside your browser with zero data collection; only File Transfer sends files, to the device you choose, and Internet Speed Test exchanges random test data with a server. Toolkit Pro is an independent utility (not an official government service); verify important filings with the relevant authority or a qualified professional.']
   ],
   shortcuts: [
     ['Ctrl+K  or  /', 'Focus global tool search bar'],

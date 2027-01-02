@@ -39,6 +39,12 @@ const CSP_CONTENT = [
   "form-action 'self'"
 ].join('; ');
 
+// Hosts only one tool's page may contact
+const TOOL_HOSTS = {
+  'speed-test': 'https://speed.cloudflare.com https://*.speed.cloudflare.com'
+};
+const cspFor = toolId => (TOOL_HOSTS[toolId] ? CSP_CONTENT.replace("connect-src 'self'", `connect-src 'self' ${TOOL_HOSTS[toolId]}`) : CSP_CONTENT);
+
 // Pinned jsDelivr bundles with verified SHA-384 Subresource Integrity hashes (Item 40)
 const CDN = {
   pdfLib:    { url: 'https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js',                  integrity: 'sha384-BcRbGROz3cx4LSKcOw2L5YxAxiJPWIEmXRMrYbXu87aSiU5uMQ4qB9v8FEjrBhhq' },
@@ -91,6 +97,8 @@ function getToolScripts(toolId, base) {
     locals.push('js/data/nepal-tax.js', 'js/tools-nepal-calc.js', 'js/app.js');
   } else if (toolId === 'file-transfer') {
     locals.push('js/ui-widgets.js', 'js/vendor/qrcodegen.js', 'js/transfer-link.js', 'js/tools-transfer.js', 'js/app.js');
+  } else if (toolId === 'speed-test') {
+    locals.push('js/tools-speed.js', 'js/app.js');
   } else if (toolId === 'background-remover') {
     cdns.push(CDN.pdfLib, CDN.pdfJs, CDN.jszip);
     locals.push('js/pdf-engine.js', 'js/ui-widgets.js', 'js/tools-cutout.js', 'js/app.js');
@@ -342,7 +350,7 @@ function renderGuideModal(tool) {
   const info = MANUAL_TOOLS[tool.id] || {};
   const isFileTool = Boolean(tool.accept);
   const formatsText = (tool.formats || []).join(', ');
-  const steps = info.online?.steps || (isFileTool
+  const steps = info.steps || info.online?.steps || (isFileTool
     ? [
         `<strong>Add your file${tool.multiple ? 's' : ''}:</strong> Drop or select your ${formatsText || 'supported'} file${tool.multiple ? 's' : ''} in the workspace above.`,
         `<strong>Choose your options:</strong> Adjust the controls and check the live preview to make sure everything looks right.`,
@@ -356,7 +364,7 @@ function renderGuideModal(tool) {
         `<strong>Reset anytime:</strong> Click <em>Start New</em> at the top right to clear all fields and start over.`
       ]);
 
-  const faqs = [
+  const faqs = info.faqs || [
     {
       q: `Are my files or data uploaded when using ${tool.title}?`,
       a: info.online?.privacy || `No. ${tool.title} runs 100% locally inside your browser. Nothing is uploaded, stored on a server, or shared with anyone.`
@@ -449,6 +457,11 @@ function renderSharedModals(tool = null) {
         <div class="policy-section">
           <h3>File Transfer</h3>
           <p>File Transfer is the exception: it sends the files you choose to the devices you share its link with. They go directly between the browsers, or through our Cloudflare server when a network blocks direct connections, always encrypted with a key that is only in the link. Nothing is stored on the server. Devices that connect directly can see each other's IP address, as in a video call.</p>
+        </div>
+
+        <div class="policy-section">
+          <h3>Internet Speed Test</h3>
+          <p>Measuring a connection needs the network. When you press Start, this one tool exchanges random test data with Cloudflare's speed servers, which see your IP address as any website does. None of your files or inputs are sent.</p>
         </div>
 
         <div class="policy-section">
@@ -640,14 +653,14 @@ function buildToolHtml(tool) {
     ? 'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap'
     : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
   const canonical = `${SITE_ORIGIN}/${tool.id}/`;
-  const desc = `${tool.title} — ${tool.desc}. ${tool.id === 'file-transfer' ? 'Encrypted, with no size limit,' : '100% private browser-based tool'} by Toolkit Pro.`;
+  const desc = `${tool.title} — ${tool.desc}. ${tool.id === 'file-transfer' ? 'Encrypted, with no size limit,' : tool.online ? 'Free browser-based tool' : '100% private browser-based tool'} by Toolkit Pro.`;
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="${escapeAttr(CSP_CONTENT)}">
+  <meta http-equiv="Content-Security-Policy" content="${escapeAttr(cspFor(tool.id))}">
   <title>${escapeAttr(tool.title)} — Toolkit Pro</title>
   <meta name="description" content="${escapeAttr(desc)}">
   <meta name="theme-color" content="${escapeAttr(cat.color)}">

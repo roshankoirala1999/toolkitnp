@@ -8,7 +8,7 @@ After the first visit, pages also open **offline**. The two tools that use model
 
 ---
 
-## Features & All 37 Tools
+## Features & All 38 Tools
 
 ### Organize PDF
 - **Merge PDF** — Combine multiple PDFs and images (JPG, PNG, WEBP, GIF, BMP, SVG) with drag-and-drop sorting, per-file rotation, **Alternate & Mix** duplex scan interleaving (with optional reverse 2nd file), page-size matching, margins, and metadata stripping.
@@ -65,6 +65,7 @@ After the first visit, pages also open **offline**. The two tools that use model
 - **QR Studio** — Codes for links, Wi-Fi, contacts, WhatsApp, and more with colors, dot styles, and a logo, read back before saving as PNG, SVG, or PDF; plus a camera and image scanner.
 - **Nepal Calculator** — **Salary tax** for FY 2083/84 (both ways: from salary or from take-home pay), **VAT 13%**, and exact **land** conversion between Ropani, Bigha, ft², and m².
 - **File Transfer** — Sends files of any size to another device by link or QR code: directly between the browsers (WebRTC, several connections at once), or encrypted through the site's Worker when a network blocks that. Received files are written to disk as they arrive, and interrupted transfers continue.
+- **Internet Speed Test** — Download, upload, ping, jitter, and ping under load. It exchanges random test data with Cloudflare's public speed servers, and nothing else is sent.
 
 ---
 
@@ -80,29 +81,29 @@ After the first visit, pages also open **offline**. The two tools that use model
 
 ## Project Structure
 
-Each of the 37 tools has its own dedicated HTML page at `/<tool-id>/index.html` (e.g., `/write-pdf/`, `/protect-pdf/`, `/fill-pdf/`, `/date-converter/`, `/financial-calc/`, `/watermark-pdf/`) for clean custom URLs, native browser Back/Forward navigation, and fast per-tool script loading. Run `node scripts/generate-pages.js` after editing `js/catalog.js` to regenerate all pages.
+Each of the 38 tools has its own dedicated HTML page at `/<tool-id>/index.html` (e.g., `/write-pdf/`, `/protect-pdf/`, `/fill-pdf/`, `/date-converter/`, `/financial-calc/`, `/watermark-pdf/`) for clean custom URLs, native browser Back/Forward navigation, and fast per-tool script loading. Run `node scripts/generate-pages.js` after editing `js/catalog.js` to regenerate all pages.
 
 ```text
 fcpro/
 ├── index.html                   # Fast multi-page home shell (Settings menu & Developer modal)
 ├── manifest.webmanifest         # PWA manifest for Add to Home Screen / Desktop install
 ├── sitemap.xml & robots.txt     # Search engine indexing support
-├── <tool-id>/index.html         # 37 dedicated tool pages (/write-pdf/, /protect-pdf/, /fill-pdf/, ...)
+├── <tool-id>/index.html         # 38 dedicated tool pages (/write-pdf/, /protect-pdf/, /fill-pdf/, ...)
 ├── scripts/
 │   ├── build-nepali-data.js     # Rebuilds js/data/nepali-words.js from word lists
 │   ├── sw-template.js           # Source of sw.js (gradual offline support)
 │   ├── generate-manual.js       # Generates the PDF User Manual
 │   ├── manual-content.js        # Text of the PDF User Manual
-│   └── generate-pages.js        # Generates index.html + all 37 dedicated tool HTML pages
+│   └── generate-pages.js        # Generates index.html + all 38 dedicated tool HTML pages
 ├── assets/
-│   └── Toolkit-Pro-Guide.pdf    # Comprehensive PDF User Manual (all 37 tools)
+│   └── Toolkit-Pro-Guide.pdf    # Comprehensive PDF User Manual (all 38 tools)
 ├── css/
 │   ├── tokens.css               # Vibrant HSL category color tokens & dark theme
 │   └── styles.css               # Responsive layout, @view-transition, layers, writer, compare & calculators
 ├── js/
 │   ├── theme-init.js            # External theme/language init (enables strict CSP without inline script)
 │   ├── utils.js                 # Escaping, DOMPurify sanitization, page ranges, downloads, ZIP
-│   ├── catalog.js               # Single source of truth for all 37 tools & SVG icons
+│   ├── catalog.js               # Single source of truth for all 38 tools & SVG icons
 │   ├── search.js                # Tool search: typos, word forms, synonyms, "X to Y" direction
 │   ├── pdf-engine.js            # Core pdf-lib & PDF.js engine (redaction, encryption, AcroForm, rotation, Nepali)
 │   ├── converters.js            # Image/ICO/BMP, Target-KB, DOCX/XLSX/MD/Data/ZIP
@@ -121,6 +122,7 @@ fcpro/
 │   ├── tools-nepal-calc.js      # Nepal Calculator (rates in data/nepal-tax.js)
 │   ├── transfer-link.js         # File Transfer engine (WebRTC, encryption, resume)
 │   ├── tools-transfer.js        # File Transfer
+│   ├── tools-speed.js           # Internet Speed Test
 │   ├── tools-cutout.js          # Background Remover & ID Photo
 │   ├── tools-ocr.js             # Image to Text
 │   ├── data/                    # Nepali word list, tax rates
