@@ -14,8 +14,8 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 const context = { window: {} };
 vm.createContext(context);
-for (const file of ['js/utils.js', 'js/catalog.js', 'js/tools-utilities.js']) vm.runInContext(read(file), context, { filename: file });
-const { dates, catalog } = context.window.FCPro;
+for (const file of ['js/utils.js', 'js/catalog.js', 'js/search.js', 'js/tools-utilities.js']) vm.runInContext(read(file), context, { filename: file });
+const { dates, catalog, search } = context.window.FCPro;
 const { adToBs, bsToAd, BS_MONTH_DAYS } = dates;
 const ymd = d => [d.year, d.month, d.day].join('-');
 
@@ -149,4 +149,33 @@ test('offline list names files that exist', () => {
   const sw = read('sw.js'), own = JSON.parse(sw.match(/const OWN = (\[[\s\S]*?\]);/)[1]);
   assert.ok(own.length > 40);
   for (const file of own) assert.ok(fs.existsSync(path.join(ROOT, file)), file);
+});
+
+test('search understands typos, word order, word forms and synonyms', () => {
+  const first = {
+    'pdf spliteer': 'split-pdf', 'spliteer pdf': 'split-pdf', pdfspliteer: 'split-pdf', splittr: 'split-pdf', spilt: 'split-pdf',
+    'pfd merger': 'merge-pdf', 'jion pdf': 'merge-pdf', 'combine files': 'merge-pdf', 'make pdf smaller': 'compress-pdf',
+    'how do i split a pdf file': 'split-pdf', 'bakground remvoer': 'background-remover', 'remove bg': 'background-remover',
+    'water mark': 'watermark-pdf', signiture: 'sign-pdf', 'unlok pdf': 'protect-pdf', calender: 'date-converter',
+    'emi calclator': 'financial-calc', 'salery tax': 'nepal-calculator', 'मिति': 'date-converter', jagga: 'nepal-calculator',
+    'exel to pdf': 'excel-to-pdf', 'text from image': 'ocr-text', 'csv to json': 'data-converter', 'png to jpg': 'image-converter'
+  };
+  for (const [query, id] of Object.entries(first)) assert.equal(search.findTools(query)[0]?.id, id, query);
+});
+
+test('search follows the direction of a conversion', () => {
+  const first = { 'pdf to word': 'pdf-to-docx', pdf2word: 'pdf-to-docx', 'word to pdf': 'docx-to-pdf', 'pdf from word': 'docx-to-pdf', jpgtopdf: 'images-to-pdf', 'pdf to jpg': 'pdf-to-images' };
+  for (const [query, id] of Object.entries(first)) assert.equal(search.findTools(query)[0]?.id, id, query);
+});
+
+test('search finds every tool by its title and nothing for unrelated words', () => {
+  for (const tool of catalog.TOOLS) assert.equal(search.findTools(tool.title)[0]?.id, tool.id, tool.title);
+  for (const query of ['weather', 'football', 'music', 'asdfgh', 'translate', '', '  ', '<>', '('.repeat(5000)]) assert.equal(search.findTools(query).length, 0, query);
+});
+
+test('a tool added to the catalog is searchable without further work', () => {
+  const find = search.createSearch([...catalog.TOOLS,
+    { id: 'send', title: 'File Transfer', desc: 'Send files directly', keywords: 'p2p', formats: ['ANY'] }]);
+  for (const query of ['file transfer', 'share files', 'trasnfer file', 'send file']) assert.equal(find(query)[0]?.id, 'send', query);
+  for (const query of ['speed test', 'internet speed', 'intrnet speeed', 'speedtest', 'bandwidth']) assert.equal(find(query)[0]?.id, 'speed-test', query);
 });

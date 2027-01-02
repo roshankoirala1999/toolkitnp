@@ -29,6 +29,7 @@ test('every page opens without errors', async () => {
 
 test('EMI and SIP totals match the standard formulas', async () => {
   const { page, problems } = await site.open('/financial-calc/');
+  await page.waitForSelector('#fin-emi-p');
   const number = async sel => Number((await page.textContent(sel)).replace(/[^\d.]/g, '').replace(/^\./, ''));
 
   const { P, A, n, r } = await page.evaluate(() => {
@@ -118,4 +119,22 @@ test('PDF to Text keeps Nepali words whole', async () => {
   assert.match(text, /सामान मूल्य/);
   assert.deepEqual(problems, []);
   await page.close();
+});
+
+test('search finds a misspelt tool on the home page and on tool pages', async () => {
+  const { page, problems } = await site.open('/');
+  await page.fill('#global-search', 'pdf spliteer');
+  assert.deepEqual(await page.locator('#search-dropdown .search-item-name').allInnerTexts(), ['Split PDF']);
+  assert.deepEqual(await page.locator('#tools-directory .tool-card').evaluateAll(els => els.map(el => el.dataset.toolId)), ['split-pdf']);
+  await page.fill('#global-search', 'word to pdf');
+  assert.equal(await page.locator('#tools-directory .tool-card').first().getAttribute('data-tool-id'), 'docx-to-pdf');
+  await page.fill('#global-search', '');
+  assert.ok(await page.locator('#tools-directory .tool-card').count() > 30);
+  await page.close();
+
+  const tool = await site.open('/merge-pdf/');
+  await tool.page.fill('#global-search', 'pdf spliteer');
+  assert.match(await tool.page.locator('#search-dropdown .search-item').first().evaluate(el => el.href), /\/split-pdf\/$/);
+  assert.deepEqual([...problems, ...tool.problems], []);
+  await tool.page.close();
 });

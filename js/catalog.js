@@ -100,7 +100,7 @@
     { id: 'nepali-unicode', title: 'Nepali Unicode', category: 'utilities', icon: 'nepali', badge: 'Preeti', desc: 'Preeti, Unicode & Romanized', accept: '.txt,.docx', multiple: false, formats: ['TXT', 'DOCX'], keywords: 'preeti to unicode nepali typing romanized devanagari font converter' },
     { id: 'qr-studio', title: 'QR Studio', category: 'utilities', icon: 'qr', badge: 'No Expiry', desc: 'Create & scan QR', accept: '.jpg,.jpeg,.png,.webp', multiple: false, formats: ['PNG', 'SVG', 'PDF'], keywords: 'qr code generator scanner wifi whatsapp contact vcard barcode' },
     { id: 'nepal-calculator', title: 'Nepal Calculator', category: 'utilities', icon: 'nepalCalc', badge: '2083/84', desc: 'Salary tax, VAT & land', accept: '', multiple: false, formats: ['TAX', 'VAT', 'LAND'], keywords: 'income tax salary ssf pf cit vat 13 land area ropani aana paisa daam bigha kattha dhur' },
-    { id: 'speed-test', title: 'Internet Speed Test', category: 'utilities', icon: 'speed', badge: 'Mbps', desc: 'Download, upload & ping', accept: '', multiple: false, formats: ['DOWN', 'UP', 'PING'], keywords: 'internet speed test wifi broadband bandwidth mbps latency jitter network ntc ncell worldlink fast speedtest', online: true }
+    { id: 'speed-test', title: 'Internet Speed Test', category: 'utilities', icon: 'speed', badge: 'Mbps', desc: 'Download, upload & ping', accept: '', multiple: false, formats: ['DOWN', 'UP', 'PING'], keywords: 'internet speed test wifi broadband bandwidth mbps latency jitter network ntc ncell worldlink speedtest', online: true }
   ];
 
   function getToolById(id) { return TOOLS.find(t => t.id === id) || null; }
