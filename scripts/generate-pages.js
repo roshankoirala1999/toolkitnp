@@ -73,7 +73,7 @@ function renderCdnTag(lib) {
 // Per-tool minimal library lists so lightweight tools never download unused engines (Item 35)
 function getToolScripts(toolId, base) {
   const cdns = [];
-  const locals = ['js/utils.js', 'js/catalog.js'];
+  const locals = ['js/utils.js', 'js/catalog.js', 'js/search.js'];
 
   if (toolId === 'date-converter') {
     locals.push('js/tools-utilities.js', 'js/app.js');
@@ -588,6 +588,7 @@ function buildHomeHtml() {
 
   <script src="js/utils.js" defer></script>
   <script src="js/catalog.js" defer></script>
+  <script src="js/search.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body data-base="./">
@@ -734,7 +735,7 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitema
 
 // Offline support: core shell on install, gradual page/lib caching on visit, full save via Settings
 const workers = fs.readdirSync(path.join(ROOT, 'js/workers')).filter(f => f.endsWith('.js')).sort().map(f => `js/workers/${f}`);
-const coreFiles = ['./', 'css/tokens.css', 'css/styles.css', 'js/theme-init.js', 'js/utils.js', 'js/catalog.js', 'js/app.js', 'manifest.webmanifest', 'assets/icon-192.png'];
+const coreFiles = ['./', 'css/tokens.css', 'css/styles.css', 'js/theme-init.js', 'js/utils.js', 'js/catalog.js', 'js/search.js', 'js/app.js', 'manifest.webmanifest', 'assets/icon-192.png'];
 const ownFiles = ['./', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/icon-512.png', 'css/tokens.css', 'css/styles.css', ...[...usedScripts].sort(), ...workers, ...TOOLS.map(t => `${t.id}/`)];
 const libraries = [...Object.values(CDN).map(c => c.url), PDF_WORKER_URL];
 const swSource = fs.readFileSync(path.join(__dirname, 'sw-template.js'), 'utf8');

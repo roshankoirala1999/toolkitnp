@@ -3,7 +3,7 @@
    or all at once when you click "Make everything available offline" in Settings. */
 'use strict';
 
-const PAGES = 'toolkit-pages-8b458b6957';
+const PAGES = 'toolkit-pages-c17a80b959';
 const LIBS = 'toolkit-libs-v2';
 const CORE = [
   "./",
@@ -12,6 +12,7 @@ const CORE = [
   "js/theme-init.js",
   "js/utils.js",
   "js/catalog.js",
+  "js/search.js",
   "js/app.js",
   "manifest.webmanifest",
   "assets/icon-192.png"
@@ -33,6 +34,7 @@ const OWN = [
   "js/pdf-text-editor.js",
   "js/pdf-text-save.js",
   "js/pdf-text.js",
+  "js/search.js",
   "js/sign-panel.js",
   "js/text-edit-panel.js",
   "js/theme-init.js",
