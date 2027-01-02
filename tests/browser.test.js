@@ -29,7 +29,7 @@ test('every page opens without errors', async () => {
 
 test('EMI and SIP totals match the standard formulas', async () => {
   const { page, problems } = await site.open('/financial-calc/');
-  await page.waitForSelector('#fin-emi-p');
+  await page.waitForSelector('#fin-emi-r');
   const number = async sel => Number((await page.textContent(sel)).replace(/[^\d.]/g, '').replace(/^\./, ''));
 
   const { P, A, n, r } = await page.evaluate(() => {

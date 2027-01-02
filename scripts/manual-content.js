@@ -185,6 +185,21 @@ module.exports = {
       working: 'Salary Tax shows yearly and monthly tax, each slab, and take-home pay for fiscal year 2083/84 with SSF, PF, CIT, insurance, and remote area relief, and can start from take-home pay. VAT adds or removes 13%. Land converts between Ropani-Aana-Paisa-Dam, Bigha-Kattha-Dhur, square feet, and square meters without rounding loss.',
       uses: 'Check a salary slip, price goods with VAT, or compare land in the hills and the Terai. Tax results are estimates; confirm with the Inland Revenue Department before filing.'
     },
+    'file-transfer': {
+      name: 'File Transfer',
+      working: 'Sends files of any type from one browser to another through a link or QR code. Files go directly between the devices over several connections at once, or encrypted through the site when a network blocks that, and are not stored on a server. An interrupted transfer continues where it stopped while both pages stay open.',
+      uses: 'Move videos and photos between a phone and a laptop, or send a large file to someone far away without an account. Keep the page open until the transfer ends.',
+      online: {
+        privacy: 'They go only to the devices that open your link, encrypted with a key that is only in that link. They travel directly between the browsers, or through our server when a network blocks that. Nothing is stored on the server.',
+        offline: 'It works on phones and desktops, but both devices need internet to connect.',
+        steps: [
+          '<strong>Add your files:</strong> Drop or select any files.',
+          '<strong>Share the link:</strong> Send the link, or scan the QR code with the other device.',
+          '<strong>Download:</strong> Press Download on the other device.',
+          '<strong>Keep both pages open</strong> until the transfer ends.'
+        ]
+      }
+    },
     'speed-test': {
       name: 'Internet Speed Test',
       working: 'Measures ping and jitter, then download and upload speed over four connections at once, and how much the ping rises while the line is busy. Each direction stops as soon as the speed is steady, or after 10 seconds. This tool needs the internet: it exchanges random test data with the nearest Cloudflare server.',
@@ -207,7 +222,7 @@ module.exports = {
     ['2. Global Search (Ctrl+K or /)', 'Jump directly to any of the {count} tools by name, format, or keyword from anywhere in the app.'],
     ['3. Settings Menu (Top-Right)', 'Switch Day/Night theme, download this User Manual PDF, toggle smooth animations, read the Privacy Policy, send a Suggestion via WhatsApp, or view Developer info.'],
     ['4. Tool Chaining & Start New', 'After processing a file, click "Continue in..." pills (Compress, Edit, Sign, Watermark, Crop) to chain workflows without re-uploading. Start New at the top of each tool clears the current work.'],
-    ['5. Independent & 100% Local', 'Every tool runs inside your browser with zero data collection; only Internet Speed Test exchanges random test data with a server. Toolkit Pro is an independent utility (not an official government service); verify important filings with the relevant authority or a qualified professional.']
+    ['5. Independent & 100% Local', 'Tools run inside your browser with zero data collection; only File Transfer sends files, to the device you choose, and Internet Speed Test exchanges random test data with a server. Toolkit Pro is an independent utility (not an official government service); verify important filings with the relevant authority or a qualified professional.']
   ],
   shortcuts: [
     ['Ctrl+K  or  /', 'Focus global tool search bar'],

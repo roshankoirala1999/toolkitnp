@@ -355,7 +355,10 @@
   /* ---- Home Page Smart File Drop Tool Picker (Item 30) ---- */
   function getSuggestedToolsForFiles(files) {
     if (!files?.length) return [];
-    const arr = Array.from(files);
+    return [...toolsForFileTypes(Array.from(files)), 'file-transfer'];
+  }
+
+  function toolsForFileTypes(arr) {
     if (arr.length > 1) {
       const types = arr.map(detectFileType);
       if (types.every(isImageType)) return ['images-to-pdf', 'image-converter', 'ocr-text', 'zip-utility'];

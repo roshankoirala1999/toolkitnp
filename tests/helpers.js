@@ -85,7 +85,7 @@ async function openSite({ offline = false } = {}) {
   }
 
   return {
-    browser, base, open, context, stopServer: () => { server.close(); server.closeAllConnections(); },
+    browser, server, base, open, context, stopServer: () => { server.close(); server.closeAllConnections(); },
     close: async () => { await browser.close(); server.close(); }
   };
 }

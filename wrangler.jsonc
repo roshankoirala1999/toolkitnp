@@ -1,0 +1,10 @@
+{
+  // Cloudflare reads this on every deploy. "name" must stay the name of the live Worker.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toolkitnp",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-08-01",
+  "assets": { "directory": "." },
+  "durable_objects": { "bindings": [{ "name": "TRANSFER", "class_name": "TransferRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TransferRoom"] }]
+}

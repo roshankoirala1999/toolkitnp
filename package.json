@@ -5,7 +5,7 @@
   "scripts": {
     "pages": "node scripts/generate-pages.js",
     "manual": "node scripts/generate-manual.js",
-    "test": "node --test tests/unit.test.js tests/browser.test.js tests/apps.test.js tests/bugs-and-features.test.js tests/pdf-text.test.js tests/speed.test.js"
+    "test": "node --test tests/unit.test.js tests/browser.test.js tests/apps.test.js tests/bugs-and-features.test.js tests/pdf-text.test.js tests/speed.test.js tests/transfer.test.js"
   },
   "devDependencies": {
     "@cantoo/pdf-lib": "2.11.1",
@@ -21,6 +21,7 @@
     "jszip": "3.10.1",
     "mammoth": "1.13.1",
     "marked": "4.3.0",
+    "miniflare": "4.20260730.0",
     "onnxruntime-web": "1.31.1",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "3.11.174",

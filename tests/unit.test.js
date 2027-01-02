@@ -173,9 +173,8 @@ test('search finds every tool by its title and nothing for unrelated words', () 
   for (const query of ['weather', 'football', 'music', 'asdfgh', 'translate', '', '  ', '<>', '('.repeat(5000)]) assert.equal(search.findTools(query).length, 0, query);
 });
 
-test('a tool added to the catalog is searchable without further work', () => {
-  const find = search.createSearch([...catalog.TOOLS,
-    { id: 'send', title: 'File Transfer', desc: 'Send files directly', keywords: 'p2p', formats: ['ANY'] }]);
-  for (const query of ['file transfer', 'share files', 'trasnfer file', 'send file']) assert.equal(find(query)[0]?.id, 'send', query);
+test('search finds the network tools by everyday words', () => {
+  const find = search.createSearch(catalog.TOOLS);
+  for (const query of ['file transfer', 'share files', 'trasnfer file', 'send file']) assert.equal(find(query)[0]?.id, 'file-transfer', query);
   for (const query of ['speed test', 'internet speed', 'intrnet speeed', 'speedtest', 'bandwidth']) assert.equal(find(query)[0]?.id, 'speed-test', query);
 });
