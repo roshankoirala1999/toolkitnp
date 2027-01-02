@@ -514,13 +514,12 @@
       }
     }
 
-    for (const cat of catsToShow) {
-      const catTools = TOOLS.filter(tool => {
-        if (tool.category !== cat.id) return false;
-        if (!q) return true;
-        return `${tool.title} ${tool.desc} ${tool.keywords} ${tool.formats.join(' ')}`.toLowerCase().includes(q);
-      });
-      if (!catTools.length) continue;
+    // While searching, the best match and its category come first
+    const tools = q ? FCPro.search.findTools(q) : TOOLS;
+    const sections = catsToShow.map(cat => ({ cat, catTools: tools.filter(tool => tool.category === cat.id) })).filter(s => s.catTools.length);
+    if (q) sections.sort((a, b) => tools.indexOf(a.catTools[0]) - tools.indexOf(b.catTools[0]));
+
+    for (const { cat, catTools } of sections) {
       totalRendered += catTools.length;
 
       htmlParts.push(`
@@ -604,7 +603,7 @@
         if (isHome) renderToolDirectory('');
         return;
       }
-      const matches = TOOLS.filter(tool => `${tool.title} ${tool.desc} ${tool.keywords} ${tool.formats.join(' ')}`.toLowerCase().includes(q)).slice(0, 8);
+      const matches = FCPro.search.findTools(q).slice(0, 8);
       if (isHome) renderToolDirectory(q);
       dd.innerHTML = matches.length ? matches.map(tool => `
         <a class="search-item" href="${toolUrl(tool.id)}" data-pick="${tool.id}">

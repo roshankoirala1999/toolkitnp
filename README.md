@@ -73,7 +73,7 @@ After the first visit, pages also open **offline**. The two tools that use model
 - **Start New** — Every tool page has a Start New button that clears the current work.
 - **Built-in Preview Modal** — Inspect multi-page PDFs, images, and text before saving.
 - **Workflow Chaining** — Send any finished PDF/image straight into another tool without re-uploading.
-- **Quick Drop & Search** — Drop any file on the homepage to choose which tool to open it in, or press `Ctrl+K` / `/` to search tools instantly.
+- **Quick Drop & Search** — Drop any file on the homepage to choose which tool to open it in, or press `Ctrl+K` / `/` to search tools instantly, even with typos or other words for the same thing (`pdf spliteer`, `join files`, `मिति`).
 
 ---
 
@@ -102,6 +102,7 @@ fcpro/
 │   ├── theme-init.js            # External theme/language init (enables strict CSP without inline script)
 │   ├── utils.js                 # Escaping, DOMPurify sanitization, page ranges, downloads, ZIP
 │   ├── catalog.js               # Single source of truth for all 36 tools & SVG icons
+│   ├── search.js                # Tool search: typos, word forms, synonyms, "X to Y" direction
 │   ├── pdf-engine.js            # Core pdf-lib & PDF.js engine (redaction, encryption, AcroForm, rotation, Nepali)
 │   ├── converters.js            # Image/ICO/BMP, Target-KB, DOCX/XLSX/MD/Data/ZIP
 │   ├── visual-editor.js         # Interactive layered canvas PDF editor & signature pad
