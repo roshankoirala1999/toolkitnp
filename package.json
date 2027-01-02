@@ -5,7 +5,7 @@
   "scripts": {
     "pages": "node scripts/generate-pages.js",
     "manual": "node scripts/generate-manual.js",
-    "test": "node --test tests/unit.test.js tests/browser.test.js tests/apps.test.js tests/bugs-and-features.test.js tests/pdf-text.test.js"
+    "test": "node --test tests/unit.test.js tests/browser.test.js tests/apps.test.js tests/bugs-and-features.test.js tests/pdf-text.test.js tests/speed.test.js"
   },
   "devDependencies": {
     "@cantoo/pdf-lib": "2.11.1",

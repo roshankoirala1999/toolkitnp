@@ -175,8 +175,7 @@ test('search finds every tool by its title and nothing for unrelated words', () 
 
 test('a tool added to the catalog is searchable without further work', () => {
   const find = search.createSearch([...catalog.TOOLS,
-    { id: 'send', title: 'File Transfer', desc: 'Send files directly', keywords: 'p2p', formats: ['ANY'] },
-    { id: 'speed', title: 'Speed Test', desc: 'Check your internet', keywords: 'download upload', formats: [] }]);
+    { id: 'send', title: 'File Transfer', desc: 'Send files directly', keywords: 'p2p', formats: ['ANY'] }]);
   for (const query of ['file transfer', 'share files', 'trasnfer file', 'send file']) assert.equal(find(query)[0]?.id, 'send', query);
-  for (const query of ['speed test', 'internet speed', 'intrnet speeed', 'speedtest', 'bandwidth']) assert.equal(find(query)[0]?.id, 'speed', query);
+  for (const query of ['speed test', 'internet speed', 'intrnet speeed', 'speedtest', 'bandwidth']) assert.equal(find(query)[0]?.id, 'speed-test', query);
 });
